@@ -1,0 +1,1 @@
+Developed a Gym Management System using Odoo to manage gym members, membership plans, registrations, and related operations. This project helped me improve my practical knowledge of Python, XML, Odoo models, ORM, views, and module development.
