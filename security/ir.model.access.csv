@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gym_members,access.gym.members,model_gym_member,base.group_user,1,1,1,1
+access_gym_personal_training,access.gym.personal_training,model_gym_personal_training,base.group_user,1,1,1,1
+access_member_tag,access.member.tag,model_member_tag,base.group_user,1,1,1,1
+access_gym_personal_training_line,access.gym.personal.training.line,model_gym_personal_training_line,base.group_user,1,1,1,1

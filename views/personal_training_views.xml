@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_gym_personal_training_list" model="ir.ui.view">
+        <field name="name">gym.personal_training.list</field>
+        <field name="model">gym.personal_training</field>
+        <field name="arch" type="xml">
+            <list string="Personal Training">
+                <field name="reference"/>
+                <field name="member_id"/>
+                <field name="date_joining"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+
+    <record id="view_gym_personal_training_form" model="ir.ui.view">
+        <field name="name">gym.personal_training.form</field>
+        <field name="model">gym.personal_training</field>
+        <field name="arch" type="xml">
+
+            <form string="Personal Training">
+
+                <header>
+
+                    <button
+                            name="action_confirm"
+                            type="object"
+                            string="Confirm"
+                            invisible="state != 'draft'"
+                            class="oe_highlight"
+                    />
+
+                    <button
+                            name="action_pending"
+                            type="object"
+                            string="Pending"
+                            invisible="state != 'confirmed'"
+                            class="oe_highlight"
+                    />
+
+                    <button
+                            name="action_done"
+                            type="object"
+                            string="Done"
+                            invisible="state != 'pending'"
+                            class="oe_highlight"
+                    />
+
+                    <button
+                            name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            invisible="state == 'done'"
+                            class="oe_highlight"
+                    />
+                    <field
+                            name="state"
+                            widget="statusbar"
+                            statusbar_visible="draft,confirmed,pending,done"
+                    />
+
+                </header>
+
+
+                <sheet>
+
+                    <group>
+
+                        <group>
+                            <field name="reference" readonly="True"/>
+                            <field name="member_id"/>
+                            <field name="date_joining"/>
+                        </group>
+
+                        <group>
+                            <field name="height"/>
+                            <field name="weight"/>
+                        </group>
+
+                    </group>
+                    <notebook>
+                        <page name="personal_training_line" string="lines">
+                            <field name="personal_training_line_ids">
+                                <list editable="bottom">
+                                    <field name="product_id"/>
+                                    <field name="qty"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <field name="product_id"/>
+                                            <field name="qty"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page name="other info" string="other info">
+                            <grpoup>
+                                <field name="notes"/>
+                            </grpoup>
+
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </chatter>
+
+            </form>
+
+        </field>
+    </record>
+
+
+    <record id="action_gym_personal_training" model="ir.actions.act_window">
+        <field name="name">Personal Training</field>
+        <field name="res_model">gym.personal_training</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
